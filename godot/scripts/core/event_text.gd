@@ -44,6 +44,10 @@ static var SOCKS_BLOCKED_TEXT := {
 	"hp_too_high": "Cursed Socks cannot activate unless HP is %d or less." % Values.SOCKS_MAX_HP,
 }
 
+# The word the hero says on a one-shot: the start of the "smirk" line, and the battle
+# screen's speech bubble on its own (battle.gd), so the two can't drift apart.
+const SMIRK_WORD := "'雑魚'"
+
 ## Colour kind of each event's lines (kinds are the keys of Values.TEXT_COLOURS;
 ## missing = "normal"). The run-flow events follow the Python's print()/paint() calls.
 const EVENT_COLOUR := {
@@ -147,7 +151,7 @@ static func format_event(ev: Dictionary) -> Array[String]:
 
 	# --- combat ---
 	if t == "smirk":
-		return ["'雑魚', you smirked"]
+		return [SMIRK_WORD + ", you smirked"]
 
 	if t == "drone_shot":
 		var head: String = ["a", "a second", "a third"][ev["shot"]]

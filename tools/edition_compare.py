@@ -24,7 +24,7 @@ from fuzz_compare import Engine, engine_walk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # How calc/ spells the PC's non-ASCII characters.
-ASCII = {"—": "-", "’": "'", "→": "->", "∞": "inf",
+ASCII = {"—": "-", "’": "'", "→": "->", "∞": "inf", "≤": "<=",
          "²": "^2", "³": "^3", "⁴": "^4", "雑魚": "Zako"}
 
 

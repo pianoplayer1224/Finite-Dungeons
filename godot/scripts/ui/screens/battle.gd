@@ -253,7 +253,7 @@ func _beat(ev: Dictionary) -> void:
 			await _wait(BEAT[t])
 		"smirk":
 			if not _skip:
-				_bubble(%HeroHolder, "'雑魚(pointless peasant)'")
+				_bubble(%HeroHolder, EventText.SMIRK_WORD)
 			await _wait(BEAT[t])
 		"drone_shot":
 			await _drone_shot(ev)

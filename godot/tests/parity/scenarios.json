@@ -91,7 +91,7 @@
     ["fight"], ["level"], ["fight"], ["level"], ["fight"], ["level"], ["fight"], ["level"], ["fight"], ["level"], ["fight"], ["level"], ["fight"]]},
   {"name": "meowton", "ops": [["start", "", "meowton"], ["addmoney", 20], ["level"], ["buy", "boots"], ["buy", "book_spd"], ["buy", "book_spd"], ["fight"], ["level"], ["fight"]]},
 
-  {"name": "rich_death", "ops": [["start", "", ""], ["addmoney", 30000000], ["setlevel", 20], ["level"], ["fight"]]},
+  {"name": "rich_death", "ops": [["start", "", ""], ["addmoney", 32000000], ["setlevel", 20], ["level"], ["fight"]]},
   {"name": "hard_mode", "ops": [["start", "socks", "meowton"], ["level"], ["fight"], ["level"], ["fight"]]},
   {"name": "one_shot", "ops": [["start", "", ""], ["addmoney", 20], ["level"], ["buy", "book_atk"], ["buy", "book_atk"], ["buy", "book_atk"], ["fight"]]},
 
