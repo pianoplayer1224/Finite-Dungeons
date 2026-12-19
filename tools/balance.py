@@ -58,9 +58,10 @@ TARGETS = [
 # Game texts say "double" for these, so another value makes the text wrong.
 SAYS_DOUBLE = ["BOOK_MULTIPLIER", "DRONE_MISSILE_MULTIPLIER", "DRONE_HEAL_MULTIPLIER",
                "DRONE_INCOME_MULTIPLIER"]
-# Divided or stepped by: must be above 0.
+# Divided or stepped by, or needed to end a fight: must be above 0. (With MIN_DAMAGE 0,
+# a fight where neither side's ATK beats the other's DEF never ends: no turn cap.)
 POSITIVE = ["BLESSED_EVERY", "AR_LEVEL_STEP", "COINPOT_STEP", "VITALITY_DRAIN_DIVISOR",
-            "CARRIER_RELICS", "START_HP"]
+            "CARRIER_RELICS", "START_HP", "MIN_DAMAGE"]
 README_QUOTES = {"FINAL_LEVEL": "README.md says 30 levels", "MONSTER_GROWTH": "README.md says +1 a level"}
 
 
@@ -331,7 +332,9 @@ def lookup(ctx, path):
 def render(template_name, ctx, syntax, used):
     """Fill one template. `used` collects every value path it writes."""
     with open(os.path.join(TEMPLATES, template_name), encoding="utf-8", newline="") as f:
-        template = f.read()
+        # LF from here on: build() restores CRLF where the target file uses it. A CRLF
+        # template (Git for Windows' default checkout) would otherwise end up "\r\r\n".
+        template = f.read().replace("\r\n", "\n")
     names = {k: v for k, v in ctx.items() if k.isidentifier()}
     lines = []
     for n, line in enumerate(template.split("\n"), 1):
@@ -462,7 +465,7 @@ def find_godot(arg):
 
 def run_checks(seeds, godot_arg):
     ok = True
-    pc, calc = read(PC), read("calc/fdval.py").replace("\r\n", "\n")
+    pc, calc = read(PC).replace("\r\n", "\n"), read("calc/fdval.py").replace("\r\n", "\n")
     if pc[pc.index(START):pc.index(END)] != calc[calc.index(START):calc.index(END)]:
         print("FAIL  VALUES blocks differ between pc/ and calc/")
         ok = False
@@ -488,9 +491,18 @@ def run_checks(seeds, godot_arg):
         # A fresh checkout's first import leaves fonts unimported; the parity run imports again.
         print("...   first Godot import (no godot/.godot yet)")
         subprocess.run([godot, "--headless", "--path", gdir, "--import"], capture_output=True)
+    # A .sh can't be executed directly on Windows: run it through bash (Git Bash) instead.
+    bash = shutil.which("bash")
+    if not bash:
+        print("skip  Godot parity: run_parity.sh needs bash (on Windows, Git Bash)")
+        return ok
     print("...   Godot parity (godot/tests/parity/run_parity.sh)")
-    r = subprocess.run([os.path.join(gdir, "tests", "parity", "run_parity.sh")], cwd=gdir, env=env,
-                       capture_output=True, text=True)
+    try:
+        r = subprocess.run([bash, os.path.join("tests", "parity", "run_parity.sh")], cwd=gdir, env=env,
+                           capture_output=True, text=True)
+    except OSError as e:
+        print(f"FAIL  Godot parity could not start: {e}")
+        return False
     out = (r.stdout + r.stderr).strip()
     print(("ok    " if r.returncode == 0 else "FAIL  ") + (out.splitlines()[-1] if out else ""))
     if r.returncode != 0:

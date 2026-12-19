@@ -118,11 +118,11 @@ def pre_fight(player, level, profile):
             if atk > m.df:
                 say(paint("muted", "\nYour ATK - Monster DEF = " + S(atk - m.df) + ","))
             else:
-                say(paint("muted", "\nYour ATK ≤ Monster DEF,"))
+                say(paint("muted", "\nYour ATK <= Monster DEF,"))
             if m.atk > df:
                 say(paint("muted", "\nMonster ATK - Your DEF = " + S(m.atk - df) + ","))
             else:
-                say(paint("muted", "\nMonster ATK ≤ Your DEF,"))
+                say(paint("muted", "\nMonster ATK <= Your DEF,"))
             say(paint("muted", "So you will deal " + S(max(atk - m.df, MIN_DAMAGE))
                 + " damage per turn,"))
             say(paint("muted", "Monster will deal " + S(max(m.atk - df, MIN_DAMAGE))
