@@ -1,11 +1,71 @@
 # Splash texts for the top bar (Camp and Battle): one message per line.
 # Blank lines and lines starting with # are ignored. One is picked at random and swapped every
-# few seconds, never the same one twice in a row. These are placeholders - replace them freely.
-Placeholder splash text 1
-Placeholder splash text 2
-Placeholder splash text 3
-Placeholder splash text 4
-Placeholder splash text 5
-Placeholder splash text 6
-Placeholder splash text 7
-Placeholder splash text 8
+# few seconds, never the same one twice in a row.
+Achievement unlocked: reading splash text instead of playing.
+Countably finite. Uncountably painful.
+RNG sold separately.
+One sword per customer.
+Not sponsored by K*C.
+K*C stands for nothing. Legally.
+In chicken we trust.
+You skipped the intro, didn't you?
+The monsters skipped the intro too.
+Level 31 doesn't exist, since it's finite.
+Do not eat the ink.
+Buy low, die high.
+Blessed. Definitely. Trust.
+Shopping is a combat skill.
+Watch your choices fail in real time.
+
+Touch grass.
+Many hours were spent on the toilet while balancing this game.
+
+There is no capital I. There is no I in seal either.
+Base 61, because base 62 had an I in it.
+QED stands for Quite Evidently Dead.
+
+Demo version. Full version also finite.
+Hard mode is a choice. A bad one.
+
+Also try Die Trying!
+Deterministically, you'll be fine.
+Optimism is still not a valid strategy.
+
+Developed by T.T entertainment
+Developed with Seal Studios
+Paper version still available!
+
+Solve the Riemann hypothesis. Make no mistakes.
+Decisions decisions...
+
+Ctrl+C is also a valid ending.
+Traceback (most recent call last):
+FINAL_LEVEL = 30  # do not touch
+Now with fewer bugs. Probably.
+
+5 1 1
+
+seal
+FROGE BOGEUS
+7EAM!
+NERD -->
+FILTERED.
+1f986_duck
+(Heavy Sobbing)
+Mark 83 1000 lb ballute-type retarded bomb
+Squawk 7700 Contact Guard on 121.5
+Go around. Runway occupied
+sudo rm -rf / --no-preserve-root
+
+Visit sealnet.xyz
+https://github.com/pianoplayer1224/Finite-Dungeons.git
+Remember the 3-2-1 Rule for File Backups!
+
+It is mathematically proven that on average your partner has more partners than you
+We are two parts of a song. He is the music and i am the words -From some book
+If god would have wanted you to win he wouldn't have created me
+Maybe...Em... Like... That... Those 4 words. *SKONG GIF*
+
+You are meant to be doing Maths aren't you?
+Imagine having a Fancy Ass Calculator. I bet you don't even use it for Graphing.
+Get the FX-CG100 from casio.com for only GBP139.99! Never mind, it's sold out.
